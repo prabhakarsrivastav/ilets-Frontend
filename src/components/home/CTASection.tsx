@@ -38,7 +38,7 @@ const CTASection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-6"
           >
             Start Your Canada Eligibility Assessment
           </motion.h2>

@@ -38,7 +38,7 @@ const AboutSection = () => {
           <span className="inline-block px-4 py-1 bg-accent/10 text-accent rounded-full text-sm font-medium mb-4">
             About Us
           </span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
             Who We Are
           </h2>
           <div className="w-20 h-1 bg-gold mx-auto rounded-full" />
@@ -54,12 +54,12 @@ const AboutSection = () => {
           >
             <div className="bg-card rounded-2xl p-8 shadow-card">
               <p className="text-lg text-foreground leading-relaxed mb-6">
-                <span className="font-serif font-bold text-xl text-primary">one-EKA Solutions</span>{" "}
+                <span style={{ fontFamily: "'Athiti', sans-serif", fontWeight: 600 }} className="text-xl text-primary"><span className="lowercase">one</span>-<span className="uppercase">EKA</span> Solutions</span>{" "}
                 holds the Canadian Incorporation Number <span className="font-semibold text-accent">724329008RC0001</span>
               </p>
               
               <div className="border-l-4 border-gold pl-6 py-2 bg-gold/5 rounded-r-lg">
-                <p className="font-serif text-2xl text-foreground italic">
+                <p className="text-2xl text-foreground italic">
                   "Realize Your Legacy Through Us"
                 </p>
                 <p className="text-sm text-muted-foreground mt-2">Our Motto</p>
@@ -67,7 +67,7 @@ const AboutSection = () => {
             </div>
 
             <div className="bg-card rounded-2xl p-8 shadow-card">
-              <h3 className="font-serif text-xl font-bold text-foreground mb-4">Our Mission Statement</h3>
+              <h3 className="text-xl font-bold text-foreground mb-4">Our Mission Statement</h3>
               <p className="text-muted-foreground leading-relaxed">
                 It is our belief that when a person has the sincere desire to begin a new life in Canada, 
                 they should be able to trust those who are given the task of helping them, and be treated 
@@ -99,7 +99,7 @@ const AboutSection = () => {
                     <value.icon className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                    <h4 className="font-serif font-semibold text-foreground mb-2">{value.title}</h4>
+                    <h4 className="font-semibold text-foreground mb-2">{value.title}</h4>
                     <p className="text-sm text-muted-foreground">{value.description}</p>
                   </div>
                 </motion.div>
@@ -116,7 +116,7 @@ const AboutSection = () => {
                   of information, knowledge, and judgement on some of the most difficult issues facing the world."
                 </p>
                 <div className="border-t border-primary-foreground/20 pt-4">
-                  <p className="font-serif font-semibold text-primary-foreground">Bob Rae</p>
+                  <p className="font-semibold text-primary-foreground">Bob Rae</p>
                   <p className="text-sm text-primary-foreground/70">Former Premier of Ontario</p>
                   <p className="text-xs text-primary-foreground/50 italic">"What's Happened to Politics?"</p>
                 </div>

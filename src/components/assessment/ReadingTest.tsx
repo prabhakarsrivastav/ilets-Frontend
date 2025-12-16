@@ -13,7 +13,7 @@ import {
 import { getReadingContent, FrontendReadingData, FrontendQuestion } from "@/services/apiService";
 import Timer from "./Timer";
 import { Card, CardContent } from "@/components/ui/card";
-import { Loader2, PanelRightOpen, PanelRightClose } from "lucide-react";
+import { Loader2, PanelRightOpen, PanelRightClose, BookOpen, Clock, AlertCircle } from "lucide-react";
 import QuestionPalette, { PaletteQuestion } from "./QuestionPalette";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +30,7 @@ const ReadingTest = ({ examType, onNext }: ReadingTestProps) => {
   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
   const [timeLeft, setTimeLeft] = useState(3600);
   const [isPaletteOpen, setIsPaletteOpen] = useState(true);
+  const [hasStarted, setHasStarted] = useState(false);
 
   // Fetch reading content from API
   useEffect(() => {
@@ -48,7 +49,9 @@ const ReadingTest = ({ examType, onNext }: ReadingTestProps) => {
     fetchContent();
   }, [examType]);
 
+  // Timer only runs when test has started
   useEffect(() => {
+    if (!hasStarted) return;
     if (timeLeft <= 0) {
       onNext(answers);
       return;
@@ -57,7 +60,7 @@ const ReadingTest = ({ examType, onNext }: ReadingTestProps) => {
       setTimeLeft((prev) => prev - 1);
     }, 1000);
     return () => clearInterval(timer);
-  }, [timeLeft, onNext, answers]);
+  }, [timeLeft, onNext, answers, hasStarted]);
 
   if (loading) {
     return (
@@ -197,6 +200,53 @@ const ReadingTest = ({ examType, onNext }: ReadingTestProps) => {
 
   return (
     <>
+      {/* Intro Screen - Before Test Starts */}
+      {!hasStarted ? (
+        <div className="min-h-screen bg-gray-50/50 flex items-center justify-center p-4">
+          <div className="max-w-2xl w-full bg-white rounded-2xl shadow-lg border p-8 md:p-12">
+            <div className="text-center mb-8">
+              <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <BookOpen className="w-10 h-10 text-primary" />
+              </div>
+              <h1 className="text-3xl font-bold text-foreground mb-2">IELTS Reading Test</h1>
+              <p className="text-muted-foreground">Please read the instructions carefully before beginning</p>
+            </div>
+            
+            <div className="bg-muted/30 rounded-xl p-6 mb-8">
+              <p className="text-foreground leading-relaxed">
+                The IELTS Reading test consists of 40 questions based on three passages, which assess your reading skills through various question types. The test is timed. Once you begin, you will not be able to stop the timer. You will have 60 minutes to complete the test. Your answers will automatically be saved.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-4 mb-8 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+              <AlertCircle className="w-6 h-6 text-amber-600 flex-shrink-0" />
+              <p className="text-sm text-amber-800">
+                Once you click "Begin Test", the 60-minute timer will start immediately.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground mb-8">
+              <div className="flex items-center gap-2">
+                <Clock className="w-5 h-5" />
+                <span>60 Minutes</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <BookOpen className="w-5 h-5" />
+                <span>40 Questions</span>
+              </div>
+            </div>
+
+            <Button 
+              size="lg" 
+              className="w-full h-14 text-lg font-semibold"
+              onClick={() => setHasStarted(true)}
+            >
+              Begin Test
+            </Button>
+          </div>
+        </div>
+      ) : (
+      <>
       {/* Main Content Area - Full Page */}
       <div className="min-h-screen bg-gray-50/50 pb-20 pr-0 lg:pr-[340px]">
         <div className="p-4 md:p-8 max-w-full">
@@ -271,9 +321,12 @@ const ReadingTest = ({ examType, onNext }: ReadingTestProps) => {
       {/* Fixed Right Sidebar - Overlay */}
       <div className="hidden lg:flex fixed right-0 top-0 bottom-0 w-[320px] flex-col bg-white border-l z-50 shadow-[-5px_0_30px_-15px_rgba(0,0,0,0.15)]">
         <div className="p-6 border-b bg-gray-50/50">
-          <div className="flex flex-col items-center justify-center space-y-2">
-            <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Time Remaining</span>
-            <Timer value={timeLeft} />
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col items-center space-y-1">
+              <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Time Remaining</span>
+              <Timer value={timeLeft} />
+            </div>
+            <img src="/logo.png" alt="one-EKA Logo" className="h-14 object-contain" />
           </div>
         </div>
         
@@ -322,6 +375,8 @@ const ReadingTest = ({ examType, onNext }: ReadingTestProps) => {
           </div>
         </div>
       </div>
+      </>
+      )}
     </>
   );
 };

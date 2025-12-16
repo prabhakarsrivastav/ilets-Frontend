@@ -51,7 +51,7 @@ const Footer = () => {
         <div className="py-12 border-b border-white/10">
           <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 border border-white/10 shadow-2xl">
             <div className="max-w-xl">
-              <h3 className="font-serif text-2xl md:text-3xl font-bold mb-3 text-white">Stay Updated with Immigration News</h3>
+              <h3 className="text-2xl md:text-3xl font-bold mb-3 text-white">Stay Updated with Immigration News</h3>
               <p className="text-primary-foreground/70">Subscribe to our newsletter for the latest updates on Canadian immigration policies and news.</p>
             </div>
             <div className="w-full md:w-auto flex-1 max-w-md">
@@ -78,7 +78,7 @@ const Footer = () => {
                 <img src="/logo.png" alt="one-EKA Logo" className="w-8 h-8 object-contain" />
               </div>
               <div>
-                <h3 className="font-serif font-bold text-xl tracking-wide">one-EKA</h3>
+                <h3 style={{ fontFamily: "'Athiti', sans-serif", fontWeight: 600 }} className="text-xl tracking-wide"><span className="lowercase">one</span>-<span className="uppercase">EKA</span></h3>
                 <p className="text-[10px] uppercase tracking-[0.2em] text-gold">Solutions</p>
               </div>
             </div>
@@ -102,7 +102,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-serif font-semibold text-lg mb-6 text-white">Quick Links</h4>
+            <h4 className="font-semibold text-lg mb-6 text-white">Quick Links</h4>
             <ul className="space-y-3">
               {[
                 { name: "Home", path: "/" },
@@ -126,7 +126,7 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h4 className="font-serif font-semibold text-lg mb-6 text-white">Our Services</h4>
+            <h4 className="font-semibold text-lg mb-6 text-white">Our Services</h4>
             <ul className="space-y-3">
               {[
                 "Work Permits",
@@ -146,7 +146,7 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h4 className="font-serif font-semibold text-lg mb-6 text-white">Contact Us</h4>
+            <h4 className="font-semibold text-lg mb-6 text-white">Contact Us</h4>
             <ul className="space-y-5">
               <li className="flex items-start gap-4 group">
                 <div className="p-3 rounded-lg bg-white/5 group-hover:bg-gold group-hover:text-primary transition-all duration-300 mt-1">

@@ -58,7 +58,7 @@ const ServicesSection = () => {
           <span className="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
             Our Services
           </span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
             Immigration Solutions
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -82,7 +82,7 @@ const ServicesSection = () => {
                 <service.icon className="h-7 w-7 text-primary group-hover:text-primary-foreground transition-colors" />
               </div>
               
-              <h3 className="font-serif text-xl font-bold text-foreground mb-3">
+              <h3 className="text-xl font-bold text-foreground mb-3">
                 {service.title}
               </h3>
               

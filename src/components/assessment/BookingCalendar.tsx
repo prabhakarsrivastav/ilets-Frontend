@@ -125,7 +125,7 @@ const BookingCalendar = ({ onConfirm }: BookingCalendarProps) => {
       className="space-y-8"
     >
       <div className="text-center mb-8">
-        <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-2">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2" style={{ fontFamily: "'Athiti', sans-serif", fontWeight: 600 }}>
           Book Your Consultation
         </h2>
         <p className="text-muted-foreground">

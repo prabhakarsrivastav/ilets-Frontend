@@ -233,7 +233,7 @@ const AudioCheck = ({ onNext }: AudioCheckProps) => {
     >
       {/* Header */}
       <div className="text-center">
-        <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+        <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2" style={{ fontFamily: "'Athiti', sans-serif", fontWeight: 600 }}>
           Audio & Microphone Check
         </h2>
         <p className="text-slate-600 dark:text-slate-400">
@@ -256,7 +256,7 @@ const AudioCheck = ({ onNext }: AudioCheckProps) => {
           )}
         </div>
 
-        <audio ref={audioRef} src="/speakercheck_audio.mp3" preload="metadata" />
+        <audio ref={audioRef} src="/test_audio.mp3" preload="metadata" />
 
         <div className="flex items-center gap-4">
           <Button

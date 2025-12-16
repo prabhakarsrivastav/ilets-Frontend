@@ -54,10 +54,10 @@ const Header = () => {
               </div>
               <div className="flex flex-col">
                 <span className={cn(
-                  "font-serif font-bold text-lg md:text-xl transition-colors",
+                  "text-lg md:text-xl transition-colors",
                   isScrolled || !isHome ? "text-foreground" : "text-white"
-                )}>
-                  one-EKA Solutions
+                )} style={{ fontFamily: "'Athiti', sans-serif", fontWeight: 600 }}>
+                  <span className="lowercase">one</span>-<span className="uppercase">EKA</span> Solutions
                 </span>
               </div>
             </Link>

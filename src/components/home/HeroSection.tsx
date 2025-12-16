@@ -98,9 +98,10 @@ const HeroSection = () => {
                   transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
                 }
               }}
-              className="font-serif text-5xl md:text-6xl lg:text-7xl text-primary-foreground font-bold leading-tight"
+              className="text-5xl md:text-6xl lg:text-7xl text-primary-foreground font-bold leading-tight"
+              style={{ fontFamily: "'Athiti', sans-serif", fontWeight: 600 }}
             >
-              one-EKA Solutions
+              <span className="lowercase">one</span>-<span className="uppercase">EKA</span> Solutions
             </motion.h1>
           </div>
 
@@ -126,7 +127,7 @@ const HeroSection = () => {
                 transition: { duration: 0.8, delay: 0.2 }
               }
             }}
-            className="text-lg md:text-xl text-primary-foreground/80 mb-10 italic font-serif border-l-4 border-gold pl-4"
+            className="text-lg md:text-xl text-primary-foreground/80 mb-10 italic border-l-4 border-gold pl-4"
           >
             "Realize Your Legacy Through Us"
           </motion.p>

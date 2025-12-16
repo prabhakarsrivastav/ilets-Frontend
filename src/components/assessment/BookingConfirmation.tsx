@@ -53,7 +53,7 @@ const BookingConfirmation = ({ booking, personalInfo }: BookingConfirmationProps
         transition={{ delay: 0.3 }}
         className="mb-8"
       >
-        <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-4">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4" style={{ fontFamily: "'Athiti', sans-serif", fontWeight: 600 }}>
           Booking Confirmed!
         </h2>
         <p className="text-muted-foreground max-w-md mx-auto">

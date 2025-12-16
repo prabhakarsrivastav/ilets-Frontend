@@ -315,9 +315,12 @@ const ListeningTest = ({ onNext, examType = "General" }: ListeningTestProps) => 
       {/* Fixed Right Sidebar - Overlay */}
       <div className="hidden lg:flex fixed right-0 top-0 bottom-0 w-[320px] flex-col bg-white border-l z-50 shadow-[-5px_0_30px_-15px_rgba(0,0,0,0.15)]">
         <div className="p-6 border-b bg-gray-50/50">
-          <div className="flex flex-col items-center justify-center space-y-2">
-            <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Time Remaining</span>
-            <Timer value={timeLeft} />
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col items-center space-y-1">
+              <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Time Remaining</span>
+              <Timer value={timeLeft} />
+            </div>
+            <img src="/logo.png" alt="one-EKA Logo" className="h-14 object-contain" />
           </div>
         </div>
         

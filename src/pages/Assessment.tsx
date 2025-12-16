@@ -11,6 +11,7 @@ import ReadingTest from "@/components/assessment/ReadingTest";
 import WritingTest from "@/components/assessment/WritingTest";
 import BookingCalendar from "@/components/assessment/BookingCalendar";
 import BookingConfirmation from "@/components/assessment/BookingConfirmation";
+import SpeakingDisclaimer from "@/components/assessment/SpeakingDisclaimer";
 import FullscreenWarning from "@/components/assessment/FullscreenWarning";
 import { 
   createAssessmentSession, 
@@ -43,7 +44,7 @@ const Assessment = () => {
   const { isFullscreen, exitAttempted, enterFullscreen, exitFullscreen, dismissWarning } = useFullscreen();
 
   // Test is in progress if currentStep is 2-5 (Audio Check, Listening, Reading, Writing)
-  const isTestInProgress = currentStep >= 2 && currentStep <= 5;
+  const isTestInProgress = currentStep >= 2 && currentStep <= 6;
 
   // Handle re-entering fullscreen
   const handleReEnterFullscreen = () => {
@@ -142,7 +143,7 @@ const Assessment = () => {
     if (assessmentSession) {
       try {
         await updateAssessmentProgress(assessmentSession.id, {
-          currentStep: 6, // Moving to Booking
+          currentStep: 6, // Moving to Speaking Disclaimer
           completedSection: 'writing',
           answers,
         });
@@ -150,7 +151,12 @@ const Assessment = () => {
         console.error('Failed to save writing progress:', error);
       }
     }
-    setCurrentStep(6);
+    setCurrentStep(6); // Go to Speaking Disclaimer
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleSpeakingDisclaimerSubmit = () => {
+    setCurrentStep(7); // Go to Booking Calendar
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -170,7 +176,7 @@ const Assessment = () => {
     if (assessmentSession) {
       try {
         await updateAssessmentProgress(assessmentSession.id, {
-          currentStep: 7, // Completed - Confirmation
+          currentStep: 8, // Completed - Confirmation
           completedSection: 'speaking',
           booking: {
             date: bookingData.date.toISOString(),
@@ -183,7 +189,7 @@ const Assessment = () => {
       }
     }
     
-    setCurrentStep(7);
+    setCurrentStep(8);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -224,11 +230,15 @@ const Assessment = () => {
         );
       case 6:
         return (
+          <SpeakingDisclaimer onSubmit={handleSpeakingDisclaimerSubmit} />
+        );
+      case 7:
+        return (
           <BookingCalendar
             onConfirm={handleBookingConfirm}
           />
         );
-      case 7:
+      case 8:
         return booking ? (
           <BookingConfirmation booking={booking} personalInfo={personalInfo} />
         ) : null;
@@ -254,7 +264,7 @@ const Assessment = () => {
         onLeaveTest={handleLeaveTest}
       />
 
-      <div className="min-h-screen bg-background relative overflow-hidden flex flex-col">
+      <div className="min-h-screen bg-background relative overflow-hidden flex flex-col assessment-athiti">
         {/* Decorative Background Elements */}
         <div className="absolute top-0 left-0 w-full h-[600px] bg-gradient-to-b from-primary/5 via-primary/5 to-transparent pointer-events-none" />
         <div className="absolute -top-40 -right-40 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
@@ -266,14 +276,20 @@ const Assessment = () => {
         {/* Test components (steps 3-5) render full page without wrapper */}
         {isTestInProgress && currentStep >= 3 && currentStep <= 5 ? (
           <div className="flex-grow relative z-10">
-            {/* Progress Indicator for tests */}
-            <div className="px-4 py-4 bg-white/80 backdrop-blur-sm border-b sticky top-0 z-40 pr-0 lg:pr-[340px]">
-              <div className="container mx-auto max-w-5xl">
-                <AssessmentProgress
-                  currentStep={currentStep}
-                  totalSteps={6}
-                  steps={steps}
-                />
+            {/* Header with logos and progress */}
+            <div className="px-2 py-3 bg-white/80 backdrop-blur-sm border-b sticky top-0 z-40 pr-0 lg:pr-[340px]">
+              <div className="max-w-full px-2">
+                {/* IELTS Logo and Progress Bar on same row */}
+                <div className="flex items-center gap-4">
+                  <img src="/logoilets.png" alt="IELTS Logo" className="h-16 md:h-20 object-contain flex-shrink-0" />
+                  <div className="flex-1">
+                    <AssessmentProgress
+                      currentStep={currentStep}
+                      totalSteps={6}
+                      steps={steps}
+                    />
+                  </div>
+                </div>
               </div>
             </div>
             <AnimatePresence mode="wait">
@@ -295,10 +311,16 @@ const Assessment = () => {
               {/* Header Section - Hidden during fullscreen test */}
               {!isTestInProgress && (
                 <div className="text-center mb-12">
+                  {/* Logo row */}
+                  <div className="flex items-center justify-between mb-8">
+                    <img src="/logoilets.png" alt="IELTS Logo" className="h-12 md:h-14 object-contain" />
+                    <img src="/logo.png" alt="one-EKA Logo" className="h-12 md:h-14 object-contain" />
+                  </div>
                   <motion.h1 
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-4xl md:text-5xl font-serif font-bold text-primary mb-4"
+                    className="text-4xl md:text-5xl font-bold text-primary mb-4"
+                    style={{ fontFamily: "'Athiti', sans-serif", fontWeight: 600 }}
                   >
                     Immigration Assessment
                   </motion.h1>
