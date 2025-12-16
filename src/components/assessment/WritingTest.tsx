@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { getWritingContent, FrontendWritingData } from "@/services/apiService";
 import Timer from "./Timer";
-import { Loader2, PanelRightOpen, PanelRightClose, PenTool, Clock, AlertCircle } from "lucide-react";
+import { Loader2, PanelRightOpen, PanelRightClose, PenTool, Clock, AlertCircle, ArrowRight } from "lucide-react";
 import QuestionPalette, { PaletteQuestion } from "./QuestionPalette";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +17,8 @@ const WritingTest = ({ examType, onNext }: WritingTestProps) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [answers, setAnswers] = useState<Record<number, string>>({});
-  const [timeLeft, setTimeLeft] = useState(3600); // 1 hour
+  const [currentTaskIndex, setCurrentTaskIndex] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(0); // Will be set from task timeAllocation
   const [isPaletteOpen, setIsPaletteOpen] = useState(true);
   const [hasStarted, setHasStarted] = useState(false);
 
@@ -30,6 +30,10 @@ const WritingTest = ({ examType, onNext }: WritingTestProps) => {
         setError(null);
         const data = await getWritingContent(examType);
         setTestData(data);
+        // Set initial timer to first task's time allocation (in seconds)
+        if (data.tasks.length > 0) {
+          setTimeLeft(data.tasks[0].timeAllocation * 60);
+        }
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Failed to load writing content');
       } finally {
@@ -39,18 +43,50 @@ const WritingTest = ({ examType, onNext }: WritingTestProps) => {
     fetchContent();
   }, [examType]);
 
-  // Timer only runs when test has started
+  // Timer countdown - only runs when test has started
   useEffect(() => {
-    if (!hasStarted) return;
+    if (!hasStarted || !testData) return;
+    
     if (timeLeft <= 0) {
-      onNext(answers);
+      // Time's up for current task - auto-proceed to next task or finish
+      if (currentTaskIndex < testData.tasks.length - 1) {
+        // Move to next task
+        const nextTaskIndex = currentTaskIndex + 1;
+        setCurrentTaskIndex(nextTaskIndex);
+        setTimeLeft(testData.tasks[nextTaskIndex].timeAllocation * 60);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        // All tasks done
+        onNext(answers);
+      }
       return;
     }
+    
     const timer = setInterval(() => {
       setTimeLeft((prev) => prev - 1);
     }, 1000);
+    
     return () => clearInterval(timer);
-  }, [timeLeft, onNext, answers, hasStarted]);
+  }, [timeLeft, onNext, answers, hasStarted, testData, currentTaskIndex]);
+
+  const handleStartTest = () => {
+    setHasStarted(true);
+  };
+
+  const handleNextTask = () => {
+    if (!testData) return;
+    
+    if (currentTaskIndex < testData.tasks.length - 1) {
+      // Move to next task with its own timer
+      const nextTaskIndex = currentTaskIndex + 1;
+      setCurrentTaskIndex(nextTaskIndex);
+      setTimeLeft(testData.tasks[nextTaskIndex].timeAllocation * 60);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      // All tasks completed - submit
+      onNext(answers);
+    }
+  };
 
   if (loading) {
     return (
@@ -70,6 +106,9 @@ const WritingTest = ({ examType, onNext }: WritingTestProps) => {
     );
   }
 
+  const currentTask = testData.tasks[currentTaskIndex];
+  const isLastTask = currentTaskIndex === testData.tasks.length - 1;
+
   const handleAnswerChange = (taskId: number, value: string) => {
     setAnswers((prev) => ({
       ...prev,
@@ -82,23 +121,19 @@ const WritingTest = ({ examType, onNext }: WritingTestProps) => {
   };
 
   // Prepare tasks for palette
-  const allTasks: PaletteQuestion[] = testData.tasks.map(task => {
+  const allTasks: PaletteQuestion[] = testData.tasks.map((task, index) => {
     const currentWordCount = wordCount(answers[task.id] || "");
     const isMet = currentWordCount >= task.minWords;
     
     return {
       id: task.id.toString(),
       label: `Task ${task.id}`,
-      isAnswered: isMet, // Mark as answered (green) if word count is met
+      isAnswered: isMet || index < currentTaskIndex, // Mark as answered if word count met OR task is completed
     };
   });
 
-  const handlePaletteNavigation = (questionId: string) => {
-     const element = document.getElementById(`task-${questionId}`);
-     if (element) {
-       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-     }
-  };
+  // Calculate total time for intro
+  const totalTimeMinutes = testData.tasks.reduce((sum, task) => sum + task.timeAllocation, 0);
 
   return (
     <>
@@ -116,32 +151,41 @@ const WritingTest = ({ examType, onNext }: WritingTestProps) => {
             
             <div className="bg-muted/30 rounded-xl p-6 mb-8">
               <p className="text-foreground leading-relaxed">
-                The IELTS writing test consists of two tasks: Task 1, in which you describe visual information or write a letter, and Task 2, in which you write an essay in response to a question. It is important to manage your time effectively, spending about 20 minutes on Task 1 and 40 minutes on Task 2. The test is timed. Once you begin, you will not be able to stop the timer. You will have 60 minutes to complete the test. Your answers will automatically be saved.
+                The IELTS writing test consists of two tasks: Task 1, in which you describe visual information or write a letter, and Task 2, in which you write an essay in response to a question. Each task has its own time limit. Once the time for a task is up, you will automatically proceed to the next task. The test is timed. Once you begin, you will not be able to stop the timer.
               </p>
+            </div>
+
+            <div className="space-y-3 mb-8">
+              {testData.tasks.map((task) => (
+                <div key={task.id} className="flex items-center justify-between p-3 bg-muted/20 rounded-lg border">
+                  <span className="font-medium">{task.title}</span>
+                  <span className="text-sm text-muted-foreground">{task.timeAllocation} minutes</span>
+                </div>
+              ))}
             </div>
 
             <div className="flex items-center gap-4 mb-8 p-4 bg-amber-50 border border-amber-200 rounded-lg">
               <AlertCircle className="w-6 h-6 text-amber-600 flex-shrink-0" />
               <p className="text-sm text-amber-800">
-                Once you click "Begin Test", the 60-minute timer will start immediately.
+                Once you click "Begin Test", the timer for Task 1 will start immediately.
               </p>
             </div>
 
             <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground mb-8">
               <div className="flex items-center gap-2">
                 <Clock className="w-5 h-5" />
-                <span>60 Minutes</span>
+                <span>{totalTimeMinutes} Minutes Total</span>
               </div>
               <div className="flex items-center gap-2">
                 <PenTool className="w-5 h-5" />
-                <span>2 Tasks</span>
+                <span>{testData.tasks.length} Tasks</span>
               </div>
             </div>
 
             <Button 
               size="lg" 
               className="w-full h-14 text-lg font-semibold"
-              onClick={() => setHasStarted(true)}
+              onClick={handleStartTest}
             >
               Begin Test
             </Button>
@@ -149,69 +193,79 @@ const WritingTest = ({ examType, onNext }: WritingTestProps) => {
         </div>
       ) : (
       <>
-      {/* Main Content Area - Full Page */}
+      {/* Main Content Area - Single Task View */}
       <div className="min-h-screen bg-gray-50/50 pb-20 pr-0 lg:pr-[340px]">
         <div className="p-4 md:p-8 max-w-full">
           {/* Header Info Block */}
-          <div className="bg-white p-6 rounded-xl shadow-sm border mb-8 flex justify-between items-center">
-            <h2 className="text-2xl font-bold">{testData.title}</h2>
-            <span className="text-muted-foreground font-medium">1 Hour Time Limit</span>
+          <div className="bg-white p-6 rounded-xl shadow-sm border mb-8">
+            <div className="flex justify-between items-center">
+              <div>
+                <h2 className="text-2xl font-bold">{currentTask.title}</h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Task {currentTaskIndex + 1} of {testData.tasks.length}
+                </p>
+              </div>
+              <div className="text-right">
+                <span className="text-sm text-muted-foreground">Time Limit</span>
+                <p className="text-xl font-bold text-primary">{currentTask.timeAllocation} minutes</p>
+              </div>
+            </div>
           </div>
 
-          <div className="space-y-10">
-            {testData.tasks.map((task) => (
-              <div key={task.id} id={`task-${task.id}`} className="py-8 border-b border-gray-200 space-y-6 scroll-mt-24">
-                <div className="space-y-4">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h3 className="text-xl font-bold text-primary">{task.title}</h3>
-                      <p className="text-sm text-muted-foreground mt-1 font-medium">
-                        Minimum words required: {task.minWords}
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <div className="prose prose-lg max-w-none bg-muted/30 p-4 rounded-lg border border-border/50">
-                    <p className="font-medium mb-2 text-foreground">{task.prompt}</p>
-                    {task.instruction && <p className="text-sm text-muted-foreground">{task.instruction}</p>}
-                  </div>
-                  
-                  {task.imageUrl && (
-                    <div className="my-4">
-                      <img 
-                        src={task.imageUrl} 
-                        alt="Task Reference" 
-                        className="max-w-full h-auto rounded-lg border border-border shadow-sm"
-                      />
-                    </div>
-                  )}
-                </div>
-
-                <div className="space-y-3">
-                  <Textarea
-                    placeholder="Type your response here..."
-                    className="min-h-[350px] font-serif text-lg leading-relaxed resize-y p-4 focus-visible:ring-offset-2"
-                    value={answers[task.id] || ""}
-                    onChange={(e) => handleAnswerChange(task.id, e.target.value)}
-                  />
-                  <div className="flex justify-end">
-                    <span className={cn(
-                      "text-sm font-medium px-3 py-1.5 rounded-full",
-                      (wordCount(answers[task.id] || "") >= task.minWords) 
-                        ? "bg-green-100 text-green-700" 
-                        : "bg-gray-100 text-muted-foreground"
-                    )}>
-                      Word Count: {wordCount(answers[task.id] || "")} / {task.minWords}
-                    </span>
-                  </div>
-                </div>
+          {/* Current Task */}
+          <div className="py-8 space-y-6">
+            <div className="space-y-4">
+              <p className="text-sm text-muted-foreground font-medium">
+                Minimum words required: {currentTask.minWords}
+              </p>
+              
+              <div className="prose prose-lg max-w-none bg-muted/30 p-4 rounded-lg border border-border/50">
+                <p className="font-medium mb-2 text-foreground">{currentTask.prompt}</p>
+                {currentTask.instruction && <p className="text-sm text-muted-foreground">{currentTask.instruction}</p>}
               </div>
-            ))}
+              
+              {currentTask.imageUrl && (
+                <div className="my-4">
+                  <img 
+                    src={currentTask.imageUrl} 
+                    alt="Task Reference" 
+                    className="max-w-full h-auto rounded-lg border border-border shadow-sm"
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="space-y-3">
+              <Textarea
+                placeholder="Type your response here..."
+                className="min-h-[350px] font-serif text-lg leading-relaxed resize-y p-4 focus-visible:ring-offset-2"
+                value={answers[currentTask.id] || ""}
+                onChange={(e) => handleAnswerChange(currentTask.id, e.target.value)}
+              />
+              <div className="flex justify-end">
+                <span className={cn(
+                  "text-sm font-medium px-3 py-1.5 rounded-full",
+                  (wordCount(answers[currentTask.id] || "") >= currentTask.minWords) 
+                    ? "bg-green-100 text-green-700" 
+                    : "bg-gray-100 text-muted-foreground"
+                )}>
+                  Word Count: {wordCount(answers[currentTask.id] || "")} / {currentTask.minWords}
+                </span>
+              </div>
+            </div>
           </div>
 
           <div className="flex justify-end pt-8 mt-4">
-            <Button size="lg" onClick={() => onNext(answers)} className="w-full md:w-auto px-12 h-14 text-lg font-semibold bg-primary hover:bg-primary/90">
-              Next
+            <Button 
+              size="lg" 
+              onClick={handleNextTask} 
+              className="w-full md:w-auto px-12 h-14 text-lg font-semibold bg-primary hover:bg-primary/90"
+            >
+              {isLastTask ? "Next" : (
+                <>
+                  Next Task <ArrowRight className="ml-2 h-5 w-5" />
+                </>
+              )}
             </Button>
           </div>
         </div>
@@ -222,7 +276,9 @@ const WritingTest = ({ examType, onNext }: WritingTestProps) => {
         <div className="p-6 border-b bg-gray-50/50">
           <div className="flex items-center justify-between gap-4">
             <div className="flex flex-col items-center space-y-1">
-              <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Time Remaining</span>
+              <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                Task {currentTaskIndex + 1} Time
+              </span>
               <Timer value={timeLeft} />
             </div>
             <img src="/logo.png" alt="one-EKA Logo" className="h-14 object-contain" />
@@ -232,7 +288,8 @@ const WritingTest = ({ examType, onNext }: WritingTestProps) => {
         <div className="flex-1 overflow-auto">
           <QuestionPalette 
             questions={allTasks}
-            onQuestionClick={handlePaletteNavigation}
+            currentQuestionId={currentTask.id.toString()}
+            onQuestionClick={() => {}} // Disable navigation in per-task mode
             className="h-full border-none shadow-none w-full"
           />
         </div>
@@ -256,7 +313,7 @@ const WritingTest = ({ examType, onNext }: WritingTestProps) => {
       )}>
         <div className="h-full flex flex-col">
           <div className="p-4 border-b flex justify-between items-center">
-            <span className="font-bold">Navigator</span>
+            <span className="font-bold">Task {currentTaskIndex + 1}</span>
             <Button variant="ghost" size="sm" onClick={() => setIsPaletteOpen(false)}>Close</Button>
           </div>
           <div className="p-4 border-b bg-gray-50">
@@ -265,10 +322,8 @@ const WritingTest = ({ examType, onNext }: WritingTestProps) => {
           <div className="flex-1 overflow-auto">
             <QuestionPalette 
               questions={allTasks}
-              onQuestionClick={(id) => {
-                handlePaletteNavigation(id);
-                setIsPaletteOpen(false);
-              }}
+              currentQuestionId={currentTask.id.toString()}
+              onQuestionClick={() => setIsPaletteOpen(false)}
               className="h-full border-none shadow-none"
             />
           </div>

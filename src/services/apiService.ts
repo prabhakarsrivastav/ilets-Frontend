@@ -106,6 +106,7 @@ export interface FrontendWritingTask {
     prompt: string;
     minWords: number;
     imageUrl?: string;
+    timeAllocation: number; // Time in minutes for this task
 }
 
 export interface FrontendWritingData {
@@ -238,6 +239,7 @@ const transformWritingContent = (data: BackendWritingContent): FrontendWritingDa
         prompt: task.prompt,
         minWords: task.minWords,
         imageUrl: task.imageUrl,
+        timeAllocation: task.timeAllocation || 20, // Default 20 minutes if not set
     }));
 
     return {
