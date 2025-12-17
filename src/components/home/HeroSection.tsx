@@ -116,7 +116,7 @@ const HeroSection = () => {
             }}
             className="text-xl md:text-3xl text-primary-foreground/90 mb-6 font-light tracking-wide"
           >
-            Canadian Immigration • Work • Study • Invest • Live in Canada
+            IELTS Preparation • Work • Study
           </motion.p>
 
           <motion.p
@@ -182,6 +182,41 @@ const HeroSection = () => {
             </div>
           </motion.div>
         </motion.div>
+
+        {/* Immigration Services Card - Desktop */}
+        <motion.a
+          href="http://one-ekaconsultants.ca/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden lg:block absolute right-12 top-[35%] -translate-y-1/2 w-80 backdrop-blur-xl bg-primary/40 p-6 rounded-2xl border border-gold/30 cursor-pointer group hover:bg-primary/60 hover:border-gold/60 hover:shadow-glow transition-all duration-500"
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 1 }}
+          whileHover={{ scale: 1.02, y: -5 }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-gold/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
+          
+          <div className="relative z-10 flex items-start gap-4">
+            <div className="p-3 rounded-lg bg-gold/20 group-hover:bg-gold/30 transition-colors ring-1 ring-gold/20">
+              <Shield className="h-6 w-6 text-gold" />
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-white mb-1 group-hover:text-gold transition-colors font-sans tracking-wide">
+                Need Immigration Help?
+              </h3>
+              <p className="text-sm text-gray-200/80 leading-relaxed font-light">
+                Expert services for PR, Work Permits & Citizenship
+              </p>
+            </div>
+          </div>
+          
+          <div className="relative z-10 mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gold font-medium uppercase tracking-wider">
+            <span>Visit ONE-EKA Consultants</span>
+            <div className="bg-gold/20 p-1.5 rounded-full group-hover:bg-gold group-hover:text-primary transition-all duration-300">
+              <ArrowRight className="h-3 w-3" />
+            </div>
+          </div>
+        </motion.a>
       </div>
 
       {/* Scroll Indicator */}

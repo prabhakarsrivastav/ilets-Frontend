@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Briefcase, GraduationCap, Building2, Users, Plane, FileCheck } from "lucide-react";
+import { Briefcase, GraduationCap, Building2, Users, Plane, FileCheck, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const ServicesSection = () => {
   const ref = useRef(null);
@@ -101,6 +102,22 @@ const ServicesSection = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Call to Action Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="mt-16 text-center"
+        >
+          <Button size="lg" asChild className="group text-lg px-8 py-6 shadow-lg shadow-primary/20">
+            <a href="http://one-ekaconsultants.ca/" target="_blank" rel="noopener noreferrer">
+              Visit Our Immigration Website
+              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </a>
+          </Button>
+        </motion.div>
       </div>
     </section>
   );

@@ -168,10 +168,101 @@ const Assessment = () => {
     age: string;
     preferredLanguage: string;
     purpose: string;
+    scheduleId?: string;
+    slotIndex?: number;
+    isCustom?: boolean;
+    customRequest?: {
+      requestedDates: Date[];
+      requestedTimes: string[];
+      message: string;
+    };
   }) => {
-    const { country, age, preferredLanguage, purpose, ...bookingInfo } = bookingData;
+    const { country, age, preferredLanguage, purpose, scheduleId, slotIndex, isCustom, customRequest, ...bookingInfo } = bookingData;
     setPersonalInfo(prev => ({ ...prev, country, age, preferredLanguage, purpose }));
     setBooking(bookingInfo);
+    
+    // Submit booking to backend
+    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    
+    try {
+      // Prepare guest info from personal info form
+      const guestInfo = {
+        fullName: personalInfo.fullName || '',
+        email: personalInfo.email || '',
+        phone: personalInfo.phone || '',
+      };
+      
+      if (isCustom && customRequest) {
+        // Custom appointment request
+        const response = await fetch(`${API_URL}/api/bookings/custom`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            guestInfo,
+            requestedDates: customRequest.requestedDates.map(d => d.toISOString()),
+            requestedTimes: customRequest.requestedTimes,
+            message: customRequest.message,
+            details: {
+              country,
+              age,
+              preferredLanguage,
+              purpose,
+              consultationType: bookingData.type,
+            },
+          }),
+        });
+        
+        const data = await response.json();
+        if (!data.success) {
+          throw new Error(data.message);
+        }
+        
+        toast({
+          title: "Custom Request Submitted",
+          description: "Your custom appointment request has been submitted. The admin will review and confirm.",
+        });
+      } else {
+        // Standard booking from scheduled slot
+        const response = await fetch(`${API_URL}/api/bookings`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            scheduleId,
+            slotIndex,
+            guestInfo,
+            date: bookingData.date.toISOString(),
+            timeSlot: {
+              startTime: bookingData.time.split(' - ')[0],
+              endTime: bookingData.time.split(' - ')[1] || bookingData.time,
+            },
+            details: {
+              country,
+              age,
+              preferredLanguage,
+              purpose,
+              consultationType: bookingData.type,
+            },
+          }),
+        });
+        
+        const data = await response.json();
+        if (!data.success) {
+          throw new Error(data.message);
+        }
+        
+        toast({
+          title: "Booking Confirmed",
+          description: "Your speaking assessment has been booked successfully!",
+        });
+      }
+    } catch (error: any) {
+      console.error('Failed to submit booking:', error);
+      toast({
+        title: "Booking Saved Locally",
+        description: "Could not save to server, but your booking details have been recorded.",
+        variant: "default",
+      });
+    }
     
     if (assessmentSession) {
       try {
