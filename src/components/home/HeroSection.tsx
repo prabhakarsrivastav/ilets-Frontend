@@ -188,31 +188,35 @@ const HeroSection = () => {
           href="http://one-ekaconsultants.ca/"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden lg:block absolute right-12 top-[35%] -translate-y-1/2 w-80 backdrop-blur-xl bg-primary/40 p-6 rounded-2xl border border-gold/30 cursor-pointer group hover:bg-primary/60 hover:border-gold/60 hover:shadow-glow transition-all duration-500"
+          className="hidden lg:block absolute right-12 top-[35%] -translate-y-1/2 w-80 backdrop-blur-md bg-white/10 p-6 rounded-2xl border border-white/20 cursor-pointer group hover:bg-white/20 hover:border-white/30 hover:shadow-2xl transition-all duration-500 shadow-xl"
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 1 }}
           whileHover={{ scale: 1.02, y: -5 }}
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-gold/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
+          <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
           
           <div className="relative z-10 flex items-start gap-4">
-            <div className="p-3 rounded-lg bg-gold/20 group-hover:bg-gold/30 transition-colors ring-1 ring-gold/20">
-              <Shield className="h-6 w-6 text-gold" />
+            <div className="flex-shrink-0">
+              <img 
+                src="/oneimi.png" 
+                alt="One-EKA Immigration" 
+                className="h-12 w-12 object-contain drop-shadow-md"
+              />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white mb-1 group-hover:text-gold transition-colors font-sans tracking-wide">
+              <h3 className="text-lg font-bold text-white mb-1 group-hover:text-gold transition-colors font-sans tracking-wide drop-shadow-sm">
                 Need Immigration Help?
               </h3>
-              <p className="text-sm text-gray-200/80 leading-relaxed font-light">
+              <p className="text-sm text-gray-100/90 leading-relaxed font-light">
                 Expert services for PR, Work Permits & Citizenship
               </p>
             </div>
           </div>
           
-          <div className="relative z-10 mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gold font-medium uppercase tracking-wider">
-            <span>Visit ONE-EKA Consultants</span>
-            <div className="bg-gold/20 p-1.5 rounded-full group-hover:bg-gold group-hover:text-primary transition-all duration-300">
+          <div className="relative z-10 mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gold font-bold uppercase tracking-wider">
+            <span className="drop-shadow-sm">Visit ONE-EKA Consultants</span>
+            <div className="bg-white/10 p-1.5 rounded-full group-hover:bg-gold group-hover:text-primary transition-all duration-300 backdrop-blur-sm">
               <ArrowRight className="h-3 w-3" />
             </div>
           </div>
