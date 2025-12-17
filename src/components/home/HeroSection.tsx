@@ -215,7 +215,7 @@ const HeroSection = () => {
           </div>
           
           <div className="relative z-10 mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gold font-bold uppercase tracking-wider">
-            <span className="drop-shadow-sm">Visit ONE-EKA Consultants</span>
+            <span className="drop-shadow-sm">Visit one-EKA Consultants</span>
             <div className="bg-white/10 p-1.5 rounded-full group-hover:bg-gold group-hover:text-primary transition-all duration-300 backdrop-blur-sm">
               <ArrowRight className="h-3 w-3" />
             </div>
