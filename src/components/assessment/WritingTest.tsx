@@ -238,7 +238,7 @@ const WritingTest = ({ examType, onNext }: WritingTestProps) => {
             <div className="space-y-3">
               <Textarea
                 placeholder="Type your response here..."
-                className="min-h-[350px] font-serif text-lg leading-relaxed resize-y p-4 focus-visible:ring-offset-2"
+                className="min-h-[350px] font-sans text-lg leading-relaxed resize-y p-4 focus-visible:ring-offset-2"
                 value={answers[currentTask.id] || ""}
                 onChange={(e) => handleAnswerChange(currentTask.id, e.target.value)}
               />

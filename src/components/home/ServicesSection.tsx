@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Briefcase, GraduationCap, Building2, Users, Plane, FileCheck, ArrowRight } from "lucide-react";
+import { Briefcase, GraduationCap, Building2, Users, Plane, FileCheck, ArrowRight, Zap, MapPin, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const ServicesSection = () => {
@@ -8,6 +8,24 @@ const ServicesSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const services = [
+    {
+      icon: Zap,
+      title: "Express Entry",
+      description: "Fast-track your permanent residence through Canada's premier immigration system.",
+      features: ["Federal Skilled Worker", "Federal Skilled Trades", "Canadian Experience Class"],
+    },
+    {
+      icon: MapPin,
+      title: "Provincial Nominee Program",
+      description: "Get nominated by a Canadian province or territory for permanent residence.",
+      features: ["Provincial Streams", "Enhanced CRS Points", "Regional Opportunities"],
+    },
+    {
+      icon: Heart,
+      title: "Sponsorship Application",
+      description: "Bring your family members to Canada through sponsorship programs.",
+      features: ["Spouse & Partner", "Parents & Grandparents", "Dependent Children"],
+    },
     {
       icon: Briefcase,
       title: "Work in Canada",

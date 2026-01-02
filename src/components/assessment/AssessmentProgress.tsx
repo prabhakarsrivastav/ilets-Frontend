@@ -84,10 +84,10 @@ const AssessmentProgress = ({
   }
 
   return (
-    <div className="w-full mb-10">
+    <div className="w-full mb-4 md:mb-10">
       {/* Progress Bar */}
-      <div className="relative mb-8">
-        <div className="h-2 bg-muted rounded-full overflow-hidden">
+      <div className="relative mb-4 md:mb-8">
+        <div className="h-1.5 md:h-2 bg-muted rounded-full overflow-hidden">
           <motion.div
             className="h-full bg-accent rounded-full"
             initial={{ width: "0%" }}
@@ -95,7 +95,7 @@ const AssessmentProgress = ({
             transition={{ duration: 0.5, ease: "easeOut" }}
           />
         </div>
-        <p className="text-sm text-muted-foreground mt-2 text-right">
+        <p className="text-xs md:text-sm text-muted-foreground mt-1 md:mt-2 text-right">
           Step {currentStep} of {totalSteps}
         </p>
       </div>
@@ -116,14 +116,14 @@ const AssessmentProgress = ({
                     backgroundColor: isCompleted || isCurrent ? "hsl(var(--accent))" : "hsl(var(--muted))",
                     scale: isCurrent ? 1.1 : 1,
                   }}
-                  className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-colors ${
+                  className={`w-7 h-7 md:w-10 md:h-10 rounded-full flex items-center justify-center text-xs md:text-sm font-semibold transition-colors ${
                     isCompleted || isCurrent
                       ? "text-accent-foreground"
                       : "text-muted-foreground"
                   }`}
                 >
                   {isCompleted ? (
-                    <Check className="h-5 w-5" />
+                    <Check className="h-3.5 w-3.5 md:h-5 md:w-5" />
                   ) : (
                     stepNumber
                   )}
@@ -139,7 +139,7 @@ const AssessmentProgress = ({
                 )}
               </div>
               <p
-                className={`text-xs mt-2 text-center max-w-[70px] leading-tight ${
+                className={`hidden md:block text-xs mt-2 text-center max-w-[70px] leading-tight ${
                   isCurrent ? "text-foreground font-medium" : "text-muted-foreground"
                 }`}
               >

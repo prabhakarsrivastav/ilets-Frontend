@@ -368,18 +368,19 @@ const Assessment = () => {
         {isTestInProgress && currentStep >= 3 && currentStep <= 5 ? (
           <div className="flex-grow relative z-10">
             {/* Header with logos and progress */}
-            <div className="px-2 py-3 bg-white/80 backdrop-blur-sm border-b sticky top-0 z-40 pr-0 lg:pr-[340px]">
-              <div className="max-w-full px-2">
+            <div className="px-2 py-2 md:py-3 bg-white/80 backdrop-blur-sm border-b sticky top-0 z-40 pr-0 lg:pr-[340px]">
+              <div className="max-w-full px-1 md:px-2">
                 {/* IELTS Logo and Progress Bar on same row */}
-                <div className="flex items-center gap-4">
-                  <img src="/logoilets.png" alt="IELTS Logo" className="h-16 md:h-20 object-contain flex-shrink-0" />
-                  <div className="flex-1">
+                <div className="flex items-center gap-2 md:gap-4">
+                  <img src="/logoilets.png" alt="IELTS Logo" className="h-10 md:h-16 lg:h-20 object-contain flex-shrink-0" />
+                  <div className="flex-1 min-w-0">
                     <AssessmentProgress
                       currentStep={currentStep}
                       totalSteps={6}
                       steps={steps}
                     />
                   </div>
+                  <img src="/canada.png" alt="Canada" className="h-12 md:h-20 lg:h-24 object-contain flex-shrink-0" />
                 </div>
               </div>
             </div>

@@ -160,16 +160,16 @@ const Footer = () => {
                 <div className="p-3 rounded-lg bg-white/5 group-hover:bg-gold group-hover:text-primary transition-all duration-300">
                   <Phone className="h-5 w-5" />
                 </div>
-                <a href="tel:+1234567890" className="text-primary-foreground/70 hover:text-white transition-colors text-sm">
-                  +1 (234) 567-890
+                <a href="tel:+12895964900" className="text-primary-foreground/70 hover:text-white transition-colors text-sm">
+                  +1 (289) 596-4900
                 </a>
               </li>
               <li className="flex items-center gap-4 group">
                 <div className="p-3 rounded-lg bg-white/5 group-hover:bg-gold group-hover:text-primary transition-all duration-300">
                   <Mail className="h-5 w-5" />
                 </div>
-                <a href="mailto:info@one-eka.ca" className="text-primary-foreground/70 hover:text-white transition-colors text-sm">
-                  info@one-eka.ca
+                <a href="mailto:info@one-ekasolutions.ca" className="text-primary-foreground/70 hover:text-white transition-colors text-sm">
+                  info@one-ekasolutions.ca
                 </a>
               </li>
               <li className="flex items-start gap-4 group">
