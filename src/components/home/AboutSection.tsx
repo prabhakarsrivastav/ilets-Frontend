@@ -52,7 +52,7 @@ const AboutSection = () => {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="space-y-8"
           >
-            <div className="bg-card rounded-2xl p-8 shadow-card">
+            {/* <div className="bg-card rounded-2xl p-8 shadow-card">
               <p className="text-lg text-foreground leading-relaxed mb-6">
                 <span style={{ fontFamily: "'Athiti', sans-serif", fontWeight: 600 }} className="text-xl text-primary"><span className="lowercase">one</span>-<span className="uppercase">EKA</span> Solutions</span>{" "}
                 holds the Canadian Incorporation Number <span className="font-semibold text-accent">724329008RC0001</span>
@@ -64,17 +64,32 @@ const AboutSection = () => {
                 </p>
                 <p className="text-sm text-muted-foreground mt-2">Our Motto</p>
               </div>
-            </div>
+            </div>*/}
 
             <div className="bg-card rounded-2xl p-8 shadow-card">
               <h3 className="text-xl font-bold text-foreground mb-4">Our Mission Statement</h3>
               <p className="text-muted-foreground leading-relaxed">
-                It is our belief that when a person has the sincere desire to begin a new life in Canada, 
-                they should be able to trust those who are given the task of helping them, and be treated 
-                fairly, with respect. one-EKA Solutions was formed to provide reliable assistance to 
-                people who wish to: visit, immigrate to, study or work in, Canada. Trustworthy and Honest 
+                It is our belief that when a person has the sincere desire to begin a new life in Canada,
+                they should be able to trust those who are given the task of helping them, and be treated
+                fairly, with respect. one-EKA Solutions was formed to provide reliable assistance to
+                people who wish to: visit, immigrate to, study or work in, Canada. Trustworthy and Honest
                 are the words that we wish our clients to use when they refer us to their family and friends.
               </p>
+            </div>
+            <div className="relative bg-primary rounded-2xl p-8 shadow-elegant overflow-hidden">
+              <Quote className="absolute top-4 right-4 h-20 w-20 text-primary-foreground/10" />
+              <div className="relative z-10">
+                <p className="text-primary-foreground/90 leading-relaxed italic mb-6">
+                  "As a country that is less than a superpower, Canada cannot rely on its muscle to make
+                  itself heard. Our influence comes from a capacity for wisdom, from being a trusted source
+                  of information, knowledge, and judgement on some of the most difficult issues facing the world."
+                </p>
+                <div className="border-t border-primary-foreground/20 pt-4">
+                  <p className="font-semibold text-primary-foreground">Bob Rae</p>
+                  <p className="text-sm text-primary-foreground/70">Former Premier of Ontario</p>
+                  <p className="text-xs text-primary-foreground/50 italic">"What's Happened to Politics?"</p>
+                </div>
+              </div>
             </div>
           </motion.div>
 
@@ -107,12 +122,12 @@ const AboutSection = () => {
             </div>
 
             {/* Quote Block */}
-            <div className="relative bg-primary rounded-2xl p-8 shadow-elegant overflow-hidden">
+            {/*<div className="relative bg-primary rounded-2xl p-8 shadow-elegant overflow-hidden">
               <Quote className="absolute top-4 right-4 h-20 w-20 text-primary-foreground/10" />
               <div className="relative z-10">
                 <p className="text-primary-foreground/90 leading-relaxed italic mb-6">
-                  "As a country that is less than a superpower, Canada cannot rely on its muscle to make 
-                  itself heard. Our influence comes from a capacity for wisdom, from being a trusted source 
+                  "As a country that is less than a superpower, Canada cannot rely on its muscle to make
+                  itself heard. Our influence comes from a capacity for wisdom, from being a trusted source
                   of information, knowledge, and judgement on some of the most difficult issues facing the world."
                 </p>
                 <div className="border-t border-primary-foreground/20 pt-4">
@@ -121,7 +136,7 @@ const AboutSection = () => {
                   <p className="text-xs text-primary-foreground/50 italic">"What's Happened to Politics?"</p>
                 </div>
               </div>
-            </div>
+            </div>*/}
           </motion.div>
         </div>
       </div>

@@ -26,16 +26,16 @@ const Footer = () => {
       <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-navy-dark to-black z-0" />
       <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] z-0 mix-blend-overlay" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.15),transparent_40%)] z-0" />
-      
+
       {/* Wave Separator */}
       <div className="absolute top-0 left-0 right-0 -translate-y-[99%] z-10 overflow-hidden leading-none">
         <svg className="relative block w-[calc(100%+1.3px)] h-[60px] md:h-[100px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className="fill-navy-dark"></path>
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className="fill-navy-dark"></path>
         </svg>
       </div>
 
       {/* Decorative Maple Leaf Background */}
-      <motion.div 
+      <motion.div
         className="absolute bottom-0 right-0 opacity-[0.03] pointer-events-none overflow-hidden z-0"
         animate={{ rotate: [0, 5, 0] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
@@ -46,7 +46,7 @@ const Footer = () => {
       </motion.div>
 
       <div className="w-full max-w-[1400px] mx-auto px-6 md:px-12 relative z-20">
-        
+
         {/* Newsletter Section */}
         <div className="py-12 border-b border-white/10">
           <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 border border-white/10 shadow-2xl">
@@ -56,9 +56,9 @@ const Footer = () => {
             </div>
             <div className="w-full md:w-auto flex-1 max-w-md">
               <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
-                <Input 
-                  type="email" 
-                  placeholder="Enter your email address" 
+                <Input
+                  type="email"
+                  placeholder="Enter your email address"
                   className="bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-gold focus:ring-gold h-12"
                 />
                 <Button type="submit" className="bg-gold hover:bg-gold/90 text-primary font-semibold h-12 px-6">
@@ -89,7 +89,7 @@ const Footer = () => {
               <Shield className="h-4 w-4" />
               <span>RCIC #R712724</span>
             </div>
-            
+
             {/* Social Links */}
             <div className="flex gap-4 pt-2">
               {[Facebook, Twitter, Instagram, Linkedin].map((Icon, i) => (
@@ -161,7 +161,7 @@ const Footer = () => {
                   <Phone className="h-5 w-5" />
                 </div>
                 <a href="tel:+12895964900" className="text-primary-foreground/70 hover:text-white transition-colors text-sm">
-                  +1 (289) 596-4900
+                  +1 (289) 596 4900
                 </a>
               </li>
               <li className="flex items-center gap-4 group">
@@ -177,8 +177,8 @@ const Footer = () => {
                   <Clock className="h-5 w-5" />
                 </div>
                 <span className="text-primary-foreground/70 text-sm leading-relaxed">
-                  Mon - Fri: 9:00 AM - 6:00 PM<br />
-                  Sat: By Appointment
+                  Mon - Fri: 10:00 AM - 6:00 PM<br />
+                  Sat & Sun: By Appointment
                 </span>
               </li>
             </ul>
